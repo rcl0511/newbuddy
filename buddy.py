@@ -1,4 +1,4 @@
-import math, secrets
+import math, secrets, argparse
 
 SPECIES = ['fox','goose','blob','cat','dragon','octopus','owl','penguin',
            'turtle','snail','ghost','axolotl','capybara','cactus',
@@ -65,12 +65,43 @@ def generate(uuid):
     stats   = gen_stats(rng, rarity)
     return {"rarity":rarity,"species":species,"eye":eye,"hat":hat,"shiny":shiny,"stats":stats}
 
-# ── 조건 설정 ────────────────────────────────────
-TARGET_SPECIES = "dragon"       # 원하는 종류. None이면 전체
-TARGET_RARITY  = "legendary"    # 원하는 희귀도. None이면 전체
-TARGET_SHINY   = False          # True면 shiny만
-MIN_DEB_WIS    = 150            # DEBUGGING + WISDOM 합계 최소값
-# ────────────────────────────────────────────────
+p = argparse.ArgumentParser(description="Buddy UUID 탐색기")
+p.add_argument("--species",    choices=SPECIES,   default=None)
+p.add_argument("--rarity",     choices=RARITIES,  default=None)
+p.add_argument("--shiny",      action="store_true")
+p.add_argument("--min-score",  type=int,          default=None)
+args = p.parse_args()
+
+# 인자가 하나도 없으면 인터랙티브 모드
+if args.species is None and args.rarity is None and not args.shiny and args.min_score is None:
+    print("🐾 Buddy 탐색기")
+    print()
+
+    sp = input(f"어떤 종? (엔터=전체)  {' / '.join(SPECIES)}\n> ").strip().lower() or None
+    if sp and sp not in SPECIES:
+        print(f"  ✗ '{sp}' 는 없는 종이에요. 전체로 탐색합니다.")
+        sp = None
+
+    rr = input(f"\n어떤 희귀도? (엔터=전체)  {' / '.join(RARITIES)}\n> ").strip().lower() or None
+    if rr and rr not in RARITIES:
+        print(f"  ✗ '{rr}' 는 없는 희귀도에요. 전체로 탐색합니다.")
+        rr = None
+
+    sh = input("\nshiny만? (y/엔터=아니오)\n> ").strip().lower() == "y"
+
+    ms_raw = input("\nDEBUGGING + WISDOM 최솟값? (엔터=제한없음)\n> ").strip()
+    ms = int(ms_raw) if ms_raw.isdigit() else 0
+
+    print()
+    TARGET_SPECIES = sp
+    TARGET_RARITY  = rr
+    TARGET_SHINY   = sh
+    MIN_DEB_WIS    = ms
+else:
+    TARGET_SPECIES = args.species
+    TARGET_RARITY  = args.rarity
+    TARGET_SHINY   = args.shiny
+    MIN_DEB_WIS    = args.min_score or 0
 
 results = []
 for _ in range(5_000_000):

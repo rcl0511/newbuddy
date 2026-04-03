@@ -4,30 +4,11 @@
 
 ## Step 1. 원하는 펫의 UUID 구하기
 
-UUID는 펫의 외형과 능력치를 결정하는 고유 코드입니다. 아래 두 가지 방법 중 하나로 구하세요.
+UUID는 펫의 외형과 능력치를 결정하는 고유 코드입니다. 
 
-### 방법 A. 사이트 이용 (간단)
 
-**https://variety.is/posts/claude-code-buddies/#build-your-own** 접속
+### 방법 B. 원하는 조건을 코드에 입력하면 조건에 맞는 UUID를 직접 뽑기
 
-페이지 중간 "BUILD YOUR BUDDY" 에서 원하는 종류·희귀도 선택 → 능력치 아래 **Copy** 버튼 클릭
-
-> 사이트가 느리거나 접속이 안 될 때는 방법 B를 사용하세요.
-
----
-
-### 방법 B. 스크립트로 직접 찾기 (사이트 대체)
-
-원하는 조건을 코드에 입력하면 조건에 맞는 UUID를 직접 뽑아줍니다.
-
-#### 1. `buddy.py` 상단의 조건 수정
-
-```python
-TARGET_SPECIES = "dragon"       # 원하는 종류. None이면 전체
-TARGET_RARITY  = "legendary"    # 원하는 희귀도. None이면 전체
-TARGET_SHINY   = False          # True면 shiny만
-MIN_DEB_WIS    = 150            # DEBUGGING + WISDOM 합계 최소값 (관계없으면 0)
-```
 
 **종류(SPECIES) 선택지:**
 `fox` `goose` `blob` `cat` `dragon` `octopus` `owl` `penguin`
