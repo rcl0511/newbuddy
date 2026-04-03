@@ -155,11 +155,15 @@ NAME_CLR = (255, 255, 255)    # 흰색
 KR_CLR   = (139, 148, 158)    # 회색
 BORDER   = (48, 54, 61)       # 테두리
 
-FONT_SIZE   = 15
-PAD         = 18
-NAME_GAP    = 10
-BORDER_R    = 12
+FONT_SIZE   = 20
+NAME_GAP    = 12
+BORDER_R    = 14
 BORDER_W    = 1
+
+# 모든 스프라이트가 동일한 크기로 출력됨
+CANVAS_W      = 320
+CANVAS_PET_H  = 200   # 펫 (4줄)
+CANVAS_HAT_H  = 230   # 모자 (5줄)
 
 # 모노스페이스 폰트 후보
 FONT_PATHS = [
@@ -186,94 +190,55 @@ def rounded_rect(draw, xy, radius, fill, outline, width):
     x0, y0, x1, y1 = xy
     draw.rounded_rectangle([x0, y0, x1, y1], radius=radius, fill=fill, outline=outline, width=width)
 
-def make_sprite(name, kr, art, art_font, name_font, kr_font, out_dir):
-    lines = art.split("\n")
-    # 줄 너비 통일
-    max_len = max(len(l) for l in lines)
-    lines = [l.ljust(max_len) for l in lines]
-
-    # 문자 크기 측정
+def measure_char(font):
     dummy = Image.new("RGB", (1, 1))
     dd = ImageDraw.Draw(dummy)
-    bbox = dd.textbbox((0, 0), "W", font=art_font)
-    char_w = bbox[2] - bbox[0]
-    char_h = bbox[3] - bbox[1] + 2
+    bbox = dd.textbbox((0, 0), "W", font=font)
+    return bbox[2] - bbox[0], bbox[3] - bbox[1] + 2
 
-    art_w = char_w * max_len
+def draw_card(img_w, img_h, art, art_font, name_text, kr, name_font, kr_font, label_color=NAME_CLR):
+    char_w, char_h = measure_char(art_font)
+    lines = art.split("\n")
     art_h = char_h * len(lines)
+    art_w = char_w * max(len(l) for l in lines)
 
-    name_bbox = dd.textbbox((0, 0), name.capitalize(), font=name_font)
-    name_h = name_bbox[3] - name_bbox[1]
-    kr_bbox = dd.textbbox((0, 0), kr, font=kr_font)
-    kr_h = kr_bbox[3] - kr_bbox[1]
+    dummy = Image.new("RGB", (1, 1))
+    dd = ImageDraw.Draw(dummy)
+    name_h = dd.textbbox((0, 0), name_text, font=name_font)[3] - dd.textbbox((0, 0), name_text, font=name_font)[1]
+    kr_h   = dd.textbbox((0, 0), kr,        font=kr_font  )[3] - dd.textbbox((0, 0), kr,        font=kr_font  )[1]
 
-    img_w = art_w + PAD * 2
-    img_h = PAD + art_h + NAME_GAP + name_h + 4 + kr_h + PAD
+    label_block = NAME_GAP + name_h + 4 + kr_h
+    art_top  = (img_h - label_block - art_h) // 2
+    name_y   = art_top + art_h + NAME_GAP
+    kr_y     = name_y + name_h + 4
 
-    img = Image.new("RGB", (img_w, img_h), BG)
+    img  = Image.new("RGB", (img_w, img_h), BG)
     draw = ImageDraw.Draw(img)
-
-    # 테두리
     rounded_rect(draw, (0, 0, img_w - 1, img_h - 1), BORDER_R, BG, BORDER, BORDER_W)
 
-    # ASCII 아트
+    art_x = (img_w - art_w) // 2
     for i, line in enumerate(lines):
-        draw.text((PAD, PAD + i * char_h), line, font=art_font, fill=ART_CLR)
+        draw.text((art_x, art_top + i * char_h), line, font=art_font, fill=ART_CLR)
 
-    # 이름
-    name_y = PAD + art_h + NAME_GAP
-    name_text = name.capitalize()
     nw = dd.textbbox((0, 0), name_text, font=name_font)[2]
-    draw.text(((img_w - nw) // 2, name_y), name_text, font=name_font, fill=NAME_CLR)
+    draw.text(((img_w - nw) // 2, name_y), name_text, font=name_font, fill=label_color)
 
-    # 한국어 이름
-    kr_y = name_y + name_h + 4
     krw = dd.textbbox((0, 0), kr, font=kr_font)[2]
     draw.text(((img_w - krw) // 2, kr_y), kr, font=kr_font, fill=KR_CLR)
 
+    return img
+
+def make_sprite(name, kr, art, art_font, name_font, kr_font, out_dir):
+    img = draw_card(CANVAS_W, CANVAS_PET_H, art, art_font,
+                    name.capitalize(), kr, name_font, kr_font)
     out_path = os.path.join(out_dir, f"{name}.png")
     img.save(out_path)
     print(f"  saved → {out_path}")
 
 def make_hat_sprite(name, kr, symbol, art, art_font, name_font, kr_font, out_dir):
-    """모자 이미지: 이름 라인에 symbol 표시"""
-    lines = art.split("\n")
-    max_len = max(len(l) for l in lines)
-    lines = [l.ljust(max_len) for l in lines]
-
-    dummy = Image.new("RGB", (1, 1))
-    dd = ImageDraw.Draw(dummy)
-    bbox = dd.textbbox((0, 0), "W", font=art_font)
-    char_w = bbox[2] - bbox[0]
-    char_h = bbox[3] - bbox[1] + 2
-
-    art_w = char_w * max_len
-    art_h = char_h * len(lines)
-
     name_text = f"{name}  {symbol}" if symbol != "none" else name
-    name_bbox = dd.textbbox((0, 0), name_text, font=name_font)
-    name_h = name_bbox[3] - name_bbox[1]
-    kr_bbox = dd.textbbox((0, 0), kr, font=kr_font)
-    kr_h = kr_bbox[3] - kr_bbox[1]
-
-    img_w = art_w + PAD * 2
-    img_h = PAD + art_h + NAME_GAP + name_h + 4 + kr_h + PAD
-
-    img = Image.new("RGB", (img_w, img_h), BG)
-    draw = ImageDraw.Draw(img)
-    rounded_rect(draw, (0, 0, img_w - 1, img_h - 1), BORDER_R, BG, BORDER, BORDER_W)
-
-    for i, line in enumerate(lines):
-        draw.text((PAD, PAD + i * char_h), line, font=art_font, fill=ART_CLR)
-
-    name_y = PAD + art_h + NAME_GAP
-    nw = dd.textbbox((0, 0), name_text, font=name_font)[2]
-    draw.text(((img_w - nw) // 2, name_y), name_text, font=name_font, fill=NAME_CLR)
-
-    kr_y = name_y + name_h + 4
-    krw = dd.textbbox((0, 0), kr, font=kr_font)[2]
-    draw.text(((img_w - krw) // 2, kr_y), kr, font=kr_font, fill=KR_CLR)
-
+    img = draw_card(CANVAS_W, CANVAS_HAT_H, art, art_font,
+                    name_text, kr, name_font, kr_font)
     out_path = os.path.join(out_dir, f"hat_{name}.png")
     img.save(out_path)
     print(f"  saved → {out_path}")

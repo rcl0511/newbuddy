@@ -8,28 +8,28 @@
 
 <table>
 <tr>
-<td align="center"><img src="images/duck.png" width="130"><br><sub><b>오리</b> Duck</sub><br><sub>The OG. 귀엽고 성실함</sub></td>
-<td align="center"><img src="images/goose.png" width="130"><br><sub><b>거위</b> Goose</sub><br><sub>장난꾸러기, 가끔 사고를 침</sub></td>
-<td align="center"><img src="images/blob.png" width="130"><br><sub><b>젤리</b> Blob</sub><br><sub>말랑말랑한 부정형 생물</sub></td>
-<td align="center"><img src="images/cat.png" width="130"><br><sub><b>고양이</b> Cat</sub><br><sub>도도하지만 가끔 애교</sub></td>
-<td align="center"><img src="images/dragon.png" width="130"><br><sub><b>용</b> Dragon</sub><br><sub>터미널을 지키는 꼬마 용</sub></td>
-<td align="center"><img src="images/octopus.png" width="130"><br><sub><b>문어</b> Octopus</sub><br><sub>멀티태스킹의 달인</sub></td>
+<td align="center"><img src="images/duck.png" width="160"><br><sub><b>오리</b> Duck</sub><br><sub>The OG. 귀엽고 성실함</sub></td>
+<td align="center"><img src="images/goose.png" width="160"><br><sub><b>거위</b> Goose</sub><br><sub>장난꾸러기, 가끔 사고를 침</sub></td>
+<td align="center"><img src="images/blob.png" width="160"><br><sub><b>젤리</b> Blob</sub><br><sub>말랑말랑한 부정형 생물</sub></td>
+<td align="center"><img src="images/cat.png" width="160"><br><sub><b>고양이</b> Cat</sub><br><sub>도도하지만 가끔 애교</sub></td>
+<td align="center"><img src="images/dragon.png" width="160"><br><sub><b>용</b> Dragon</sub><br><sub>터미널을 지키는 꼬마 용</sub></td>
+<td align="center"><img src="images/octopus.png" width="160"><br><sub><b>문어</b> Octopus</sub><br><sub>멀티태스킹의 달인</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="images/owl.png" width="130"><br><sub><b>부엉이</b> Owl</sub><br><sub>밤샘 코딩의 지혜로운 멘토</sub></td>
-<td align="center"><img src="images/penguin.png" width="130"><br><sub><b>펭귄</b> Penguin</sub><br><sub>코드 리뷰마다 정장 차림</sub></td>
-<td align="center"><img src="images/turtle.png" width="130"><br><sub><b>거북이</b> Turtle</sub><br><sub>묵묵하고 믿음직한 장거리 주자</sub></td>
-<td align="center"><img src="images/snail.png" width="130"><br><sub><b>달팽이</b> Snail</sub><br><sub>느리지만 꼼꼼한 인내심의 대가</sub></td>
-<td align="center"><img src="images/ghost.png" width="130"><br><sub><b>유령</b> Ghost</sub><br><sub>어디서든 나타나는 투명한 친구</sub></td>
-<td align="center"><img src="images/axolotl.png" width="130"><br><sub><b>우파루파</b> Axolotl</sub><br><sub>치유계, 핑크색 작은 요정</sub></td>
+<td align="center"><img src="images/owl.png" width="160"><br><sub><b>부엉이</b> Owl</sub><br><sub>밤샘 코딩의 지혜로운 멘토</sub></td>
+<td align="center"><img src="images/penguin.png" width="160"><br><sub><b>펭귄</b> Penguin</sub><br><sub>코드 리뷰마다 정장 차림</sub></td>
+<td align="center"><img src="images/turtle.png" width="160"><br><sub><b>거북이</b> Turtle</sub><br><sub>묵묵하고 믿음직한 장거리 주자</sub></td>
+<td align="center"><img src="images/snail.png" width="160"><br><sub><b>달팽이</b> Snail</sub><br><sub>느리지만 꼼꼼한 인내심의 대가</sub></td>
+<td align="center"><img src="images/ghost.png" width="160"><br><sub><b>유령</b> Ghost</sub><br><sub>어디서든 나타나는 투명한 친구</sub></td>
+<td align="center"><img src="images/axolotl.png" width="160"><br><sub><b>우파루파</b> Axolotl</sub><br><sub>치유계, 핑크색 작은 요정</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="images/capybara.png" width="130"><br><sub><b>카피바라</b> Capybara</sub><br><sub>득도한 마스터, 언제나 평온</sub></td>
-<td align="center"><img src="images/cactus.png" width="130"><br><sub><b>선인장</b> Cactus</sub><br><sub>까칠하지만 따뜻한 식물 친구</sub></td>
-<td align="center"><img src="images/robot.png" width="130"><br><sub><b>로봇</b> Robot</sub><br><sub>이성을 중시하는 금속 친구</sub></td>
-<td align="center"><img src="images/rabbit.png" width="130"><br><sub><b>토끼</b> Rabbit</sub><br><sub>활기 넘치고 반응 속도 최강</sub></td>
-<td align="center"><img src="images/mushroom.png" width="130"><br><sub><b>버섯</b> Mushroom</sub><br><sub>구석에서 조용히 관찰하는 친구</sub></td>
-<td align="center"><img src="images/chonk.png" width="130"><br><sub><b>뚱냥이</b> Chonk</sub><br><sub>통통하고 귀여운 신비한 생물</sub></td>
+<td align="center"><img src="images/capybara.png" width="160"><br><sub><b>카피바라</b> Capybara</sub><br><sub>득도한 마스터, 언제나 평온</sub></td>
+<td align="center"><img src="images/cactus.png" width="160"><br><sub><b>선인장</b> Cactus</sub><br><sub>까칠하지만 따뜻한 식물 친구</sub></td>
+<td align="center"><img src="images/robot.png" width="160"><br><sub><b>로봇</b> Robot</sub><br><sub>이성을 중시하는 금속 친구</sub></td>
+<td align="center"><img src="images/rabbit.png" width="160"><br><sub><b>토끼</b> Rabbit</sub><br><sub>활기 넘치고 반응 속도 최강</sub></td>
+<td align="center"><img src="images/mushroom.png" width="160"><br><sub><b>버섯</b> Mushroom</sub><br><sub>구석에서 조용히 관찰하는 친구</sub></td>
+<td align="center"><img src="images/chonk.png" width="160"><br><sub><b>뚱냥이</b> Chonk</sub><br><sub>통통하고 귀여운 신비한 생물</sub></td>
 </tr>
 </table>
 
@@ -76,16 +76,16 @@
 
 <table>
 <tr>
-<td align="center"><img src="images/hat_none.png" width="120"><br><sub>없음 — Common 전용</sub></td>
-<td align="center"><img src="images/hat_crown.png" width="120"><br><sub>왕관 Crown</sub></td>
-<td align="center"><img src="images/hat_tophat.png" width="120"><br><sub>탑햇 Tophat</sub></td>
-<td align="center"><img src="images/hat_propeller.png" width="120"><br><sub>프로펠러 Propeller</sub></td>
+<td align="center"><img src="images/hat_none.png" width="150"><br><sub>없음 — Common 전용</sub></td>
+<td align="center"><img src="images/hat_crown.png" width="150"><br><sub>왕관 Crown</sub></td>
+<td align="center"><img src="images/hat_tophat.png" width="150"><br><sub>탑햇 Tophat</sub></td>
+<td align="center"><img src="images/hat_propeller.png" width="150"><br><sub>프로펠러 Propeller</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="images/hat_halo.png" width="120"><br><sub>헤일로 Halo</sub></td>
-<td align="center"><img src="images/hat_wizard.png" width="120"><br><sub>마법사 Wizard</sub></td>
-<td align="center"><img src="images/hat_beanie.png" width="120"><br><sub>비니 Beanie</sub></td>
-<td align="center"><img src="images/hat_tinyduck.png" width="120"><br><sub>미니오리 Tinyduck</sub></td>
+<td align="center"><img src="images/hat_halo.png" width="150"><br><sub>헤일로 Halo</sub></td>
+<td align="center"><img src="images/hat_wizard.png" width="150"><br><sub>마법사 Wizard</sub></td>
+<td align="center"><img src="images/hat_beanie.png" width="150"><br><sub>비니 Beanie</sub></td>
+<td align="center"><img src="images/hat_tinyduck.png" width="150"><br><sub>미니오리 Tinyduck</sub></td>
 </tr>
 </table>
 
